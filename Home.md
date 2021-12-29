@@ -2,6 +2,7 @@
 
 * Intel Broxton-P
 * Intel Joule 570x
+* Intel Kaby Lake NUC
 
 More open platforms are being added.
 
@@ -24,11 +25,41 @@ The source code is managed with same repo tool chain as Google AOSP (Android Ope
 `repo sync -j5`
 
 ## Building the image
-`make`
+we recommend to use gcc-10.2.0 toolchain to build optee. If you want to use your Linux own gcc, you can remove the following lines in op-tee-ia/Makefile.
 
-or enable the parallel making
+`export PATH := /usr/local/gcc-10.2.0/bin:$(PATH)`
 
-`make -j5`
+`export LD_LIBRARY_PATH := /usr/local/gcc-10.2.0/lib:$(LD_LIBRARY_PATH)`
+
+Below are steps to build gcc 10.2.0 toolchain.
+
+### Download and compile gcc toolchain
+
+`wget https://ftp.gnu.org/gnu/gcc/gcc-10.2.0/gcc-10.2.0.tar.xz`
+
+`tar xvf gcc-10.2.0.tar.xz`
+
+`cd gcc-10.2.0`
+
+`./contrib/download_prerequisites`
+
+`if [ `uname -m` == "x86_64" ];then sed -i.orig '/m64=/s/lib64/lib/' gcc/config/i386/t-linux64 ;fi`
+
+`mkdir build && cd build`
+
+`../configure --prefix=/usr/local/gcc-10.2.0 --disable-multilib --with-system-zlib --enable-languages=c,c++,d,fortran,go,objc,obj-c++`
+
+`make -jN` (N is your host core number)
+
+Install gcc toolchain
+
+`sudo make install`
+
+### Building optee os and test
+
+`cd op-tee-ia`
+
+`make -jN`
 
 You will find the built binaries in out folder.
 
