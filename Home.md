@@ -1,8 +1,8 @@
 ## Currently supported platform under validations:
 
 * Intel Broxton-P
-* Intel Joule 570x
 * Intel Kaby Lake NUC
+* QEMU/KVM on Intel platform
 
 More open platforms are being added.
 
@@ -72,6 +72,6 @@ You will find the built binaries in out folder.
 Op-tee and ikgt bundle image evmm_optee_pkg.bin can be put or flashed into your boot partition for booting up. With some Rich OS, evmm_optee_pkg.bin may need to be signed with appropriate key.
 
 ## How to run xtest
-* Install libteec, tee-supplicant, xtest and all of TAs on your Rich OS file system (TA images should be put in /data/tee/optee_armtz folder).
-* Run "tee-supplicant &" in Rich OS console.
-* Run "xtest" in Rich OS console.
+* Install libteec, tee-supplicant, xtest and all of TAs on your Rich OS file system (TA images should be put in /lib/optee_armtz folder).
+* Run "sudo tee-supplicant &" in Rich OS console.
+* Run "sudo xtest" in Rich OS console.
